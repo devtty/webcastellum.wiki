@@ -1,0 +1,130 @@
+#+begin_src plantuml :file images/counter.svg
+interface Counter
+
+class AbstractCounter implements Counter
+
+class TimerTask
+
+class IncrementingCounter extends AbstractCounter
+class TrackingCounter extends AbstractCounter
+
+class  CleanupIncrementingCounterTask extends TimerTask
+class CleanupTrackingCounterTask extends TimerTask
+
+class AggregatedTrackedValue
+#+end_src
+
+#+RESULTS:
+[[file:images/counter.svg]]
+
+
+#+begin_src plantuml :file images/definitions.svg
+
+abstract class AbstractDefinition
+
+abstract class AbstractDefinitionContainer
+
+abstract class RequestDefinition extends AbstractDefinition
+abstract class RequestDefinitionContainer extends AbstractDefinitionContainer
+
+abstract class SimpleDefinition extends AbstractDefinition
+abstract class SimpleDefinitionContainer extends AbstractDefinitionContainer
+
+
+/' class BadRequestDefinition extends RequestDefinition
+class BadRequestDefinitionContainer extends RequestDefinitionContainer
+
+class CaptchaPointDefinition extends RequestDefinition
+class CaptchaPointDefinitionContainer extends RequestDefinitionContainer
+
+class DenialOfServiceLimitDefinition extends RequestDefinition
+class DenialOfServiceDefinitionContainer extends RequestDefinitionContainer
+
+class EntryPointDefinition extends RequestDefinition
+class EntryPointDefinitionContainer extends RequestDefinitionContainer
+
+class IncomingProtectionExcludeDefinition extends RequestDefinition
+class IncomingProtectionExcludeDefinitionContainer extends RequestDefinitionContainer
+
+class OptimizationHintDefinition extends RequestDefinition
+class OptimizationHintDefinitionContainer extends RequestDefinitionContainer
+
+class RenewSessionAndTokenPointDefinition extends RequestDefinition
+class RenewSessionAndTokenPointDefinitionContainer extends RequestDefinitionContainer
+
+class ResponseModificationDefinition extends RequestDefinition
+class ResponseModificationDefinitionContainer extends RequestDefinitionContainer
+
+class WhitelistRequestDefinition extends RequestDefinition
+class WhitelistRequestDefinitionContainer extends RequestDefinitionContainer
+
+class ContentModificationExcludeDefinition extends SimpleDefinition
+class ContentModificationExcludeDefinitionContainer extends SimpleDefinitionContainer
+
+class DecodingPermutationDefinition extends SimpleDefinition
+class DecodingPermutationDefinitionContainer extends SimpleDefinitionContainer
+
+class FormFieldMaskingExcludeDefinition extends SimpleDefinition
+class FormFieldMaskingExcludeDefinitionContainer extends SimpleDefinitionContainer
+
+class MultipartSizeLimitDefinition extends SimpleDefinition
+class MultipartSizeLimitDefinitionContainer extends SimpleDefinitionContainer
+
+class SizeLimitDefinition extends SimpleDefinition
+class SizeLimitDefinitionContainer extends SimpleDefinitionContainer
+
+class TotalExcludeDefinition extends SimpleDefinition
+class TotalExcludeDefinitionContainer extends SimpleDefinitionContainer
+'/
+
+#+end_src
+
+#+RESULTS:
+[[file:images/definitions.svg]]
+
+
+#+begin_src plantuml :file images/ahocorasick.svg
+
+class AhoCorasickAutomaton
+class Node
+class Trie
+
+#+end_src
+
+#+RESULTS:
+[[file:images/ahocorasick.svg]]
+
+#+begin_src plantuml :file images/ruleloader.svg
+
+abstract class AbstractRuleFileLoader implements RuleFileLoader
+abstract class AbstractFilebasedRuleFileLoader extends AbstractRuleFileLoader
+abstract class AbstractSqlRuleFileLoader extends AbstractRuleFileLoader
+
+class ClasspathZipRuleFileLoader extends AbstractFilebasedRuleFileLoader
+class DatabaseRuleFileLoader extends AbstractSqlRuleFileLoader
+class DatasourceRuleFileLoader extends AbstractSqlRuleFileLoader
+class FilesystemRuleFileLoader extends AbstractFilebasedRuleFileLoader
+
+
+#+end_src
+
+#+RESULTS:
+[[file:images/ruleloader.svg]]
+
+
+#+begin_src plantuml :file images/configuration.svg
+
+interface Configurable
+interface ConfigurationLoader extends Configurable
+
+class ConfigurationManager
+class ConfigurationUtils
+
+class DefaultConfigurationLoader implements ConfigurationLoader
+class PropertiesFileConfigurationLoader implements ConfigurationLoader
+
+
+#+end_src
+
+#+RESULTS:
+[[file:images/configuration.svg]]
